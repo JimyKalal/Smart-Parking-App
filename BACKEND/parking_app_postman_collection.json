@@ -1,0 +1,701 @@
+{
+    "info": {
+        "name": "Smart Parking API",
+        "description": "Complete API collection for Smart Parking application - Verified & Updated Payloads (Ready for Testing)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "BASE_URL",
+            "value": "http://localhost:3050/api",
+            "type": "string"
+        },
+        {
+            "key": "USER_TOKEN",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "ADMIN_TOKEN",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "USER_ID",
+            "value": "1",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Register User (Unique)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Alice Tester\",\n  \"email\": \"alice.test@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"9988776655\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/auth/register",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login User (Seeded)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"identifier\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/auth/login",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login Admin (Seeded)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"identifier\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/auth/login",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "User Management",
+            "item": [
+                {
+                    "name": "Get User Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update User Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"John Updated\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get User Bookings",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/bookings",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "bookings"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Wallet",
+            "item": [
+                {
+                    "name": "Get Wallet Balance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/wallet",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "wallet"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Recharge Wallet",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": 500,\n  \"paymentMethod\": \"upi\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/wallet/recharge",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "wallet",
+                                "recharge"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Transaction History",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/transactions?limit=20",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "transactions"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Payment Methods",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/payment-methods",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "payment-methods"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Payment Method (Card)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"type\": \"card\",\n  \"cardBrand\": \"Visa\",\n  \"cardLastFour\": \"4242\",\n  \"isDefault\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/payment-methods",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "payment-methods"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add Payment Method (UPI)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"type\": \"upi\",\n  \"upiId\": \"user@okaxis\",\n  \"isDefault\": false\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/payment-methods",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "payment-methods"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Payment Method",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/payment-methods/1",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "payment-methods",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Notifications",
+            "item": [
+                {
+                    "name": "Get Notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/notifications",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "notifications"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Mark Notification as Read",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"is_read\": true\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/notifications/1",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "notifications",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Register Push Token",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"pushToken\": \"ExponentPushToken[xxxxxxxxxxxxxx]\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/users/{{USER_ID}}/push-token",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{USER_ID}}",
+                                "push-token"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "Get Dashboard Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ADMIN_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/admin/stats/dashboard",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "admin",
+                                "stats",
+                                "dashboard"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Revenue Stats",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{ADMIN_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/admin/stats/revenue?period=week",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "admin",
+                                "stats",
+                                "revenue"
+                            ],
+                            "query": [
+                                {
+                                    "key": "period",
+                                    "value": "week"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Parking Zones",
+            "item": [
+                {
+                    "name": "Get All Parking Zones",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{BASE_URL}}/zones",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "zones"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Single Parking Zone",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{BASE_URL}}/zones/1",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "zones",
+                                "1"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Nearby Parking Zones",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{BASE_URL}}/zones/nearby?lat=12.9716&lng=77.5946&radius=5",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "zones",
+                                "nearby"
+                            ],
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "12.9716"
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "77.5946"
+                                },
+                                {
+                                    "key": "radius",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Bookings",
+            "item": [
+                {
+                    "name": "Create Booking",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"spot_id\": 1,\n  \"start_time\": \"2026-02-12T10:00:00Z\",\n  \"end_time\": \"2026-02-12T12:00:00Z\",\n  \"vehicle_number\": \"KA01AB1234\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{BASE_URL}}/bookings",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "bookings"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Booking Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{USER_TOKEN}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{BASE_URL}}/bookings/1",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "bookings",
+                                "1"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "OSM Parking",
+            "item": [
+                {
+                    "name": "Get OSM Parking Data",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{BASE_URL}}/osm/parking?lat=12.9716&lng=77.5946&radius=5",
+                            "host": [
+                                "{{BASE_URL}}"
+                            ],
+                            "path": [
+                                "osm",
+                                "parking"
+                            ],
+                            "query": [
+                                {
+                                    "key": "lat",
+                                    "value": "12.9716"
+                                },
+                                {
+                                    "key": "lng",
+                                    "value": "77.5946"
+                                },
+                                {
+                                    "key": "radius",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
