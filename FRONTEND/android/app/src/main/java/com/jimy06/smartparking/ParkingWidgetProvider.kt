@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
 import org.json.JSONObject
+import com.jimy06.smartparking.R
 
 class ParkingWidgetProvider : AppWidgetProvider() {
 
