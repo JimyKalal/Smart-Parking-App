@@ -1,22 +1,18 @@
 # OSX
-#
 .DS_Store
 
-# Android/IntelliJ
-#
+# Android / IntelliJ
 build/
-.idea
-.gradle
+.gradle/
+**/.gradle/          🔥
+.cxx/
+**/.cxx/             🔥
 local.properties
 *.iml
 *.hprof
-.cxx/
 
-# Bundle artifacts
-*.jsbundle
-
-
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Logs
+*.log                🔥
 
 # dependencies
 node_modules/
@@ -44,16 +40,10 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
-# macOS
-.DS_Store
-*.pem
-
 # local env files
+.env                 🔥
+.env*
 .env*.local
 
 # typescript
 *.tsbuildinfo
-
-# generated native folders
-# /ios
-# /android
